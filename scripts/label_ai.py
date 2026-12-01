@@ -26,9 +26,11 @@ if not sizes:
 
 title = "Day17-ai-images"
 found = parse_xml(args.resume, title, sizes, ROAD) if args.resume else {name: [] for name in sizes}
+# Đường dẫn tương đối so với out/label_ai.html để trang mở được cả khi bấm trực tiếp
+# file:// lẫn khi phục vụ qua http:// — trình duyệt chặn ảnh file:// khi trang là http://.
 config = {"title": title, "classes": ROAD, "task": "genai", "images": [
     {"name": name, "group": "", "width": w, "height": h, "boxes": found[name],
-     "src": (ROOT / "ai_images" / name).as_uri()}
+     "src": f"../ai_images/{name}"}
     for name, (w, h) in sizes.items()
 ]}
 config["draft"] = hashlib.sha256(json.dumps(config).encode()).hexdigest()
